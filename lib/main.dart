@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:watch_list_app/modules/dashboard_module/presentation/screen/dashboard_screen.dart';
-import 'package:watch_list_app/modules/edit_watchlist_module/presentation/edit_watchlist_screen.dart';
-import 'package:watch_list_app/modules/watchlist_module/presentation/watchlist_screen.dart';
+import 'package:watch_list_app/modules/edit_watchlist_module/presentation/screens/edit_watch_list_screen_container.dart';
+import 'package:watch_list_app/modules/watchlist_module/presentation/screens/watchlist_screen_container.dart';
 import 'package:watch_list_app/utils/app_routes.dart';
 
 void main() {
@@ -22,9 +22,9 @@ class Root extends StatelessWidget {
         return MaterialApp(
           initialRoute: AppRoutes.dashboardScreen,
           routes: {
-            AppRoutes.dashboardScreen: (context) => DashboardScreen(),
-            AppRoutes.watchlistScreen: (context) => WatchlistScreen(),
-            AppRoutes.editWatchListScreen: (context) => EditWatchlistScreen(),
+            AppRoutes.dashboardScreen: (context) => const DashboardScreen(),
+            AppRoutes.watchlistScreen: (context) => const WatchlistScreenContainer(),
+            AppRoutes.editWatchListScreen: (context) => const EditWatchListScreenContainer(),
           },
           theme: ThemeData(
             elevatedButtonTheme: ElevatedButtonThemeData(

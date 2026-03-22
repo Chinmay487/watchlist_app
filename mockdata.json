@@ -1,0 +1,148 @@
+{
+    "watchList": [
+        {
+            "id": 1,
+            "title": "Watchlist 1",
+            "stocks": [
+                {
+                    "entityName": "NIFTY IT",
+                    "exchangeName": "IDX",
+                    "type": "IDX",
+                    "lastClosingPrice": 22546.15,
+                    "currentPrice": 22491.40,
+                    "tick": 0.05,
+                    "difference": -54.75,
+                    "percentage": -0.24
+                },
+                {
+                    "entityName": "RELIANCE",
+                    "exchangeName": "NSE",
+                    "type": "EQ",
+                    "lastClosingPrice": 1378.50,
+                    "currentPrice": 1374.00,
+                    "tick": 0.05,
+                    "difference": -4.50,
+                    "percentage": -0.33
+                },
+                {
+                    "entityName": "HDFCBANK",
+                    "exchangeName": "NSE",
+                    "type": "EQ",
+                    "lastClosingPrice": 966.00,
+                    "currentPrice": 966.85,
+                    "tick": 0.05,
+                    "difference": 0.85,
+                    "percentage": 0.09
+                },
+                {
+                    "entityName": "ASIANPAINT",
+                    "exchangeName": "NSE",
+                    "type": "EQ",
+                    "lastClosingPrice": 2530.80,
+                    "currentPrice": 2537.40,
+                    "tick": 0.05,
+                    "difference": 6.60,
+                    "percentage": 0.26
+                },
+                {
+                    "entityName": "MRF",
+                    "exchangeName": "BSE",
+                    "type": "EQ",
+                    "lastClosingPrice": 139880.00,
+                    "currentPrice": 139854.30,
+                    "tick": 0.05,
+                    "difference": -25.70,
+                    "percentage": -0.02
+                },
+                {
+                    "entityName": "RELIANCE SEP 1880 CE",
+                    "exchangeName": "NSE",
+                    "type": "CE (Monthly)",
+                    "lastClosingPrice": 0.00,
+                    "currentPrice": 0.05,
+                    "tick": 0.05,
+                    "difference": 0.05,
+                    "percentage": 0.00
+                },
+                {
+                    "entityName": "RELIANCE SEP 1370 PE",
+                    "exchangeName": "NSE",
+                    "type": "PE (Monthly)",
+                    "lastClosingPrice": 12.70,
+                    "currentPrice": 13.80,
+                    "tick": 0.05,
+                    "difference": 1.10,
+                    "percentage": 8.66
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "title": "Watchlist 2",
+            "stocks": [
+                {
+                    "entityName": "NIFTY IT 2",
+                    "exchangeName": "IDX 2",
+                    "type": "IDX 2",
+                    "lastClosingPrice": 22546.15,
+                    "currentPrice": 22491.40,
+                    "tick": 0.05,
+                    "difference": -54.75,
+                    "percentage": -0.24
+                },
+                {
+                    "entityName": "RELIANCE 2",
+                    "exchangeName": "NSE 2",
+                    "type": "EQ 2",
+                    "lastClosingPrice": 1378.50,
+                    "currentPrice": 1374.00,
+                    "tick": 0.05,
+                    "difference": -4.50,
+                    "percentage": -0.33
+                }
+            ]
+        }
+    ],
+    "indexList": [
+        {
+            "entityName": "NIFTY 50",
+            "exchangeName": "NSE",
+            "type": "IDX",
+            "lastClosingPrice": 22450.00,
+            "currentPrice": 22510.05,
+            "tick": 0.05,
+            "difference": 60.05,
+            "percentage": 0.27
+        },
+        {
+            "entityName": "NIFTY IT",
+            "exchangeName": "NSE",
+            "type": "IDX",
+            "lastClosingPrice": 35200.00,
+            "currentPrice": 35120.10,
+            "tick": 0.05,
+            "difference": -79.90,
+            "percentage": -0.23
+        },
+        {
+            "entityName": "BANK NIFTY",
+            "exchangeName": "NSE",
+            "type": "IDX",
+            "lastClosingPrice": 47850.00,
+            "currentPrice": 47910.15,
+            "tick": 0.05,
+            "difference": 60.15,
+            "percentage": 0.13
+        },
+        {
+            "entityName": "SENSEX",
+            "exchangeName": "BSE",
+            "type": "IDX",
+            "lastClosingPrice": 74200.00,
+            "currentPrice": 74080.20,
+            "tick": 0.05,
+            "difference": -119.80,
+            "percentage": -0.16
+        }
+    ]
+}

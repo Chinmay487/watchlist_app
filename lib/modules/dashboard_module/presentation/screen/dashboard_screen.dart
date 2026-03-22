@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:watch_list_app/modules/watchlist_module/presentation/watchlist_screen.dart';
+import 'package:watch_list_app/modules/watchlist_module/datasource/datasource/watchlist_stream_datasource.dart';
+import 'package:watch_list_app/modules/watchlist_module/domain/repository/watch_list_data_repository_impl.dart';
+import 'package:watch_list_app/modules/watchlist_module/presentation/screens/watchlist_screen.dart';
+import 'package:watch_list_app/modules/watchlist_module/presentation/screens/watchlist_screen_container.dart';
+import 'package:watch_list_app/modules/watchlist_module/presentation/state/bloc/watchlist_bloc.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -19,7 +24,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.0),
-          child: [WatchlistScreen()][currentIndex],
+          child: [
+            const WatchlistScreenContainer(),
+          ][currentIndex],
         ),
       ),
       bottomNavigationBar: SafeArea(
