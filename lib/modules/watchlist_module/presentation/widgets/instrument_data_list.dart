@@ -4,15 +4,40 @@ import 'package:watch_list_app/modules/watchlist_module/domain/entity/watch_list
 
 class InstrumentDataList extends StatelessWidget {
   final StockWatchListItemEntity stockData;
-  const InstrumentDataList({super.key, required this.stockData});
+  final String searchKeyword;
+  const InstrumentDataList({
+    super.key,
+    required this.stockData,
+    required this.searchKeyword,
+  });
 
   @override
   Widget build(BuildContext context) {
+    if (stockData.watchlistData?.isEmpty ?? true) {
+      return Center(child: Text("No Records Found"));
+    }
+
+    List<WatchListItemEntity> finalListData = stockData.watchlistData ?? [];
+    if (searchKeyword.replaceAll(" ", "").isNotEmpty) {
+      finalListData =
+          stockData.watchlistData?.where((WatchListItemEntity item) {
+            return (item.entityName?.toLowerCase().contains(
+                      searchKeyword.toLowerCase(),
+                    ) ??
+                    false) ||
+                (item.exchangeName?.toLowerCase().contains(
+                      searchKeyword.toLowerCase(),
+                    ) ??
+                    false);
+          }).toList() ??
+          [];
+    }
+
     return ListView.separated(
       shrinkWrap: true,
-      itemCount: stockData.watchlistData?.length ?? 0,
+      itemCount: finalListData.length,
       itemBuilder: (context, index) {
-        WatchListItemEntity currentItem = stockData.watchlistData![index];
+        WatchListItemEntity currentItem = finalListData[index];
 
         double currentPrice = currentItem.currentPrice ?? 0.0;
         double difference = currentItem.difference ?? 0.0;

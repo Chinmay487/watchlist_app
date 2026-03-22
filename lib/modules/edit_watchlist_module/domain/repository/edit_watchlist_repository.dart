@@ -18,4 +18,9 @@ abstract class EditWatchlistRepository {
     required String updatedTitle,
     required String watchlistId,
   });
+
+  Future<EditWatchlistDataEntity> deleteItemFromWatchList({
+    required String watchlistId,
+    required String entityId,
+  });
 }

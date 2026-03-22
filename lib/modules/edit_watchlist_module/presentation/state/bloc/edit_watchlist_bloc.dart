@@ -18,6 +18,8 @@ class EditWatchlistBloc extends Bloc<EditWatchlistAction, EditWatchlistState> {
     on<UpdateLocalDataAction>(
       (event, emit) => onUpdateLocalDataAction(event, emit),
     );
+
+    on<DeleteItemAction>((event, emit) => onDeleteItemAction(event, emit));
   }
 
   Future<void> onGetWatchlistDataAction(
@@ -50,7 +52,7 @@ class EditWatchlistBloc extends Bloc<EditWatchlistAction, EditWatchlistState> {
       return;
     }
 
-    emit(LoadingState(message: "Fetching Watchlist Data"));
+    emit(LoadingState(message: "Updating Watchlist Data"));
 
     try {
       List<String> updatedSequence = event.updatedList.map((
@@ -65,16 +67,7 @@ class EditWatchlistBloc extends Bloc<EditWatchlistAction, EditWatchlistState> {
             updatedSequence: updatedSequence,
             updatedTitle: event.updatedTitle,
           );
-      emit(
-        // SuccessState(
-        //   message: "Success",
-        //   editWatchlistDataEntity: editWatchlistDataEntity,
-        //   localWatchListData: [],
-        // ),
-        UpdateSuccess(
-          message: "Updated Successfully"
-        )
-      );
+      emit(UpdateSuccess(message: "Updated Successfully"));
     } catch (e) {
       emit(FailureState(message: "Failed to fetch data"));
     }
@@ -100,5 +93,21 @@ class EditWatchlistBloc extends Bloc<EditWatchlistAction, EditWatchlistState> {
         localWatchListData: localWatchListData,
       ),
     );
+  }
+
+  void onDeleteItemAction(
+    DeleteItemAction event,
+    Emitter<EditWatchlistState> emit,
+  ) async {
+    emit(LoadingState(message: "Updating Watchlist Data"));
+
+    try {
+      EditWatchlistDataEntity editWatchlistDataEntity = await repository
+          .deleteItemFromWatchList(
+            watchlistId: event.watchlistId,
+            entityId: event.entiryId,
+          );
+      emit(UpdateSuccess(message: "Updated Successfully"));
+    } catch (e) {}
   }
 }

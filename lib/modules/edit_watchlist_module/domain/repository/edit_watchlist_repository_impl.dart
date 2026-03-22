@@ -1,5 +1,5 @@
 import 'package:watch_list_app/modules/edit_watchlist_module/datasource/datasource/edit_watchlist_datasource.dart';
-import 'package:watch_list_app/modules/edit_watchlist_module/datasource/models/requests/get_watchlist_data_request_model.dart';
+import 'package:watch_list_app/modules/edit_watchlist_module/datasource/models/requests/delete_item_from_watchlist_request_model.dart';
 import 'package:watch_list_app/modules/edit_watchlist_module/datasource/models/requests/update_watchlist_data_request_model.dart';
 import 'package:watch_list_app/modules/edit_watchlist_module/domain/entity/edit_watchlist_data_entity.dart';
 import 'package:watch_list_app/modules/edit_watchlist_module/domain/repository/edit_watchlist_repository.dart';
@@ -12,9 +12,7 @@ class EditWatchlistRepositoryImpl extends EditWatchlistRepository {
   @override
   Future<EditWatchlistDataEntity> getWatchlistData() async {
     try {
-      WatchListDataModel? response = await datasource.getWatchlistData(
-        requestData: GetWatchlistDataRequestModel(),
-      );
+      WatchListDataModel? response = await datasource.getWatchlistData();
       if (response != null) {
         return _getWatchListEntityFromModel(response);
       }
@@ -38,13 +36,32 @@ class EditWatchlistRepositoryImpl extends EditWatchlistRepository {
           watchlistId: watchlistId,
         ),
       );
-      print("response => ${response != null}");
       if (response != null) {
         return _getWatchListEntityFromModel(response);
       }
       return EditWatchlistDataEntity(watchlistData: []);
     } catch (e) {
-      print(e.toString());
+      rethrow;
+    }
+  }
+
+  @override
+  Future<EditWatchlistDataEntity> deleteItemFromWatchList({
+    required String watchlistId,
+    required String entityId,
+  }) async {
+    try {
+      WatchListDataModel? response = await datasource.deleteItemFromWatchList(
+        requestData: DeleteItemFromWatchlistRequestModel(
+          entityId: entityId,
+          watchlistId: watchlistId,
+        ),
+      );
+      if (response != null) {
+        return _getWatchListEntityFromModel(response);
+      }
+      return EditWatchlistDataEntity(watchlistData: []);
+    } catch (e) {
       rethrow;
     }
   }

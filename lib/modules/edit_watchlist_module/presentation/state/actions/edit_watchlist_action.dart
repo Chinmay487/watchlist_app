@@ -28,8 +28,14 @@ class UpdateLocalDataAction extends EditWatchlistAction {
   });
 }
 
+class DeleteItemAction extends EditWatchlistAction {
+  final String watchlistId;
+  final String entiryId;
+
+  DeleteItemAction({required this.watchlistId, required this.entiryId});
+}
+
 // class UpdateTitleAction extends EditWatchlistAction {
 //   final String newTitle;
 //   UpdateTitleAction({required this.newTitle});
 // }
-

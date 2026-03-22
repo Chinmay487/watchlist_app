@@ -18,7 +18,6 @@ class _WatchlistScreenState extends State<WatchlistScreen>
   @override
   void initState() {
     super.initState();
-    // tabController = TabController(length: tabOptions.length, vsync: this);
     WidgetsBinding.instance.addPostFrameCallback((value) {
       BlocProvider.of<WatchlistBloc>(context).add(LoadWatchList());
     });

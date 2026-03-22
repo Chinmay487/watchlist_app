@@ -21,6 +21,8 @@ class _InstrumentDataState extends State<InstrumentData>
 
   late TabController tabController;
 
+  String searchKeyword = "";
+
   @override
   void initState() {
     super.initState();
@@ -65,6 +67,11 @@ class _InstrumentDataState extends State<InstrumentData>
                 ],
               ),
             ),
+            onChanged: (value) {
+              setState(() {
+                searchKeyword = value;
+              });
+            },
           ),
         ),
         SizedBox(height: 10.0.h),
@@ -72,6 +79,7 @@ class _InstrumentDataState extends State<InstrumentData>
             ? TabBar(
                 controller: tabController,
                 isScrollable: true,
+                padding: EdgeInsets.zero,
                 indicator: BoxDecoration(
                   border: Border(
                     bottom: BorderSide(color: Colors.black, width: 2.0),
@@ -81,7 +89,7 @@ class _InstrumentDataState extends State<InstrumentData>
                 labelColor: Colors.black,
                 tabs: widget.watchlistData.map((item) {
                   return Container(
-                    padding: EdgeInsets.all(15),
+                    padding: EdgeInsets.symmetric(vertical: 10.0,horizontal: 0.0),
                     child: Text(
                       item.title ?? "",
                       overflow: TextOverflow.ellipsis,
@@ -147,7 +155,10 @@ class _InstrumentDataState extends State<InstrumentData>
                   children: widget.watchlistData.map((
                     StockWatchListItemEntity stockData,
                   ) {
-                    return InstrumentDataList(stockData: stockData);
+                    return InstrumentDataList(
+                      stockData: stockData,
+                      searchKeyword: searchKeyword,
+                    );
                   }).toList(),
                 ),
               )
@@ -155,6 +166,7 @@ class _InstrumentDataState extends State<InstrumentData>
             ? Expanded(
                 child: InstrumentDataList(
                   stockData: widget.watchlistData.first,
+                  searchKeyword: searchKeyword,
                 ),
               )
             : Text("NO DATA FOUND"),

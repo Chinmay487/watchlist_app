@@ -148,7 +148,7 @@ class _EditWatchlistScreenState extends State<EditWatchlistScreen> {
                         },
                         children: currentWatchListData.map((item) {
                           String itemName = item.entityName ?? "";
-                          String id = currentData.id ?? "";
+                          String id = item.id ?? "";
                           return Container(
                             decoration: BoxDecoration(
                               border: Border(
@@ -163,7 +163,16 @@ class _EditWatchlistScreenState extends State<EditWatchlistScreen> {
                               leading: Icon(Icons.menu),
                               title: Text(itemName),
                               trailing: GestureDetector(
-                                onTap: () {},
+                                onTap: () {
+                                  BlocProvider.of<EditWatchlistBloc>(
+                                    context,
+                                  ).add(
+                                    DeleteItemAction(
+                                      watchlistId: watchlistId!,
+                                      entiryId: id,
+                                    ),
+                                  );
+                                },
                                 child: Icon(Icons.delete),
                               ),
                             ),
