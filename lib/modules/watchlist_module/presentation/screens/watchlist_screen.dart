@@ -5,6 +5,7 @@ import 'package:watch_list_app/modules/watchlist_module/presentation/state/bloc/
 import 'package:watch_list_app/modules/watchlist_module/presentation/state/state/watchlist_state.dart';
 import 'package:watch_list_app/modules/watchlist_module/presentation/widgets/index_data_item.dart';
 import 'package:watch_list_app/modules/watchlist_module/presentation/widgets/instrument_data.dart';
+import 'package:watch_list_app/utils/strings.dart';
 
 class WatchlistScreen extends StatefulWidget {
   const WatchlistScreen({super.key});
@@ -35,7 +36,7 @@ class _WatchlistScreenState extends State<WatchlistScreen>
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
-              children: [Text("No Data Found!")],
+              children: [Text(AppStrings.noDataFound)],
             ),
           );
         }

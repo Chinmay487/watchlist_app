@@ -21,19 +21,11 @@ class EditWatchListItemEntity {
   String? entityName;
   String? exchangeName;
   String? type;
-  // double? lastClosingPrice;
-  // double? currentPrice;
-  // double? difference;
-  // double? percentage;
 
   EditWatchListItemEntity({
     this.id,
     this.entityName,
     this.exchangeName,
     this.type,
-    // this.lastClosingPrice,
-    // this.currentPrice,
-    // this.difference,
-    // this.percentage,
   });
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:watch_list_app/modules/watchlist_module/domain/entity/watch_list_entity.dart';
+import 'package:watch_list_app/utils/strings.dart';
 
 class InstrumentDataList extends StatelessWidget {
   final StockWatchListItemEntity stockData;
@@ -14,7 +15,7 @@ class InstrumentDataList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (stockData.watchlistData?.isEmpty ?? true) {
-      return Center(child: Text("No Records Found"));
+      return Center(child: Text(AppStrings.noDataFound));
     }
 
     List<WatchListItemEntity> finalListData = stockData.watchlistData ?? [];

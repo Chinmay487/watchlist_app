@@ -17,12 +17,9 @@ class WatchilistOptionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton.icon(
       onPressed: onPressed,
-      //  () {
-      //   Navigator.of(context).pushNamed(AppRoutes.editWatchListScreen);
-      // },
-      icon: icon, // Icon(Icons.edit, size: 25.0),
+      icon: icon, 
       label: Text(
-        label, // "Edit",
+        label,
         style: TextStyle(fontSize: 16.sp),
       ),
       style: ElevatedButton.styleFrom(

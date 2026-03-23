@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:watch_list_app/modules/watchlist_module/datasource/datasource/watchlist_stream_datasource.dart';
-import 'package:watch_list_app/modules/watchlist_module/domain/repository/watch_list_data_repository_impl.dart';
-import 'package:watch_list_app/modules/watchlist_module/presentation/screens/watchlist_screen.dart';
 import 'package:watch_list_app/modules/watchlist_module/presentation/screens/watchlist_screen_container.dart';
-import 'package:watch_list_app/modules/watchlist_module/presentation/state/bloc/watchlist_bloc.dart';
+import 'package:watch_list_app/utils/strings.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -50,6 +46,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             currentIndex: currentIndex,
             onTap: (value) {
               // currentIndex = value;
+              // NOTE : For Demo purpose only setting currentIndex to 0 as no design provided for other screens
               currentIndex = 0;
               setState(() {});
             },
@@ -57,27 +54,27 @@ class _DashboardScreenState extends State<DashboardScreen> {
             items: [
               BottomNavigationBarItem(
                 icon: Icon(Icons.bookmark_border_outlined),
-                label: "Watchlist",
+                label: AppStrings.watchList,
               ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.shopping_cart_outlined),
-                label: "Orders",
+                label: AppStrings.orders,
               ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.bolt_sharp),
-                label: "GTT+",
+                label: AppStrings.gtt,
               ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.work_outline_rounded),
-                label: "Portfolio",
+                label: AppStrings.portfolio,
               ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.account_balance_wallet_outlined),
-                label: "Funds",
+                label: AppStrings.funds,
               ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.person_2_outlined),
-                label: "Profile",
+                label: AppStrings.profile,
               ),
             ],
           ),

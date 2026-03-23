@@ -6,6 +6,7 @@ import 'package:watch_list_app/modules/edit_watchlist_module/domain/entity/edit_
 import 'package:watch_list_app/modules/edit_watchlist_module/presentation/state/actions/edit_watchlist_action.dart';
 import 'package:watch_list_app/modules/edit_watchlist_module/presentation/state/bloc/edit_watchlist_bloc.dart';
 import 'package:watch_list_app/modules/edit_watchlist_module/presentation/state/state/edit_watchlist_state.dart';
+import 'package:watch_list_app/utils/strings.dart';
 
 class EditWatchlistScreen extends StatefulWidget {
   const EditWatchlistScreen({super.key});
@@ -16,29 +17,6 @@ class EditWatchlistScreen extends StatefulWidget {
 
 class _EditWatchlistScreenState extends State<EditWatchlistScreen> {
   final TextEditingController titleController = TextEditingController();
-  // bool isFieldEditable = false;
-  // List<String> myList = [
-  //   "Item 1",
-  //   "Item 2",
-  //   "Item 3",
-  //   "Item 4",
-  //   "Item 5",
-  //   "Item 1",
-  //   "Item 2",
-  //   "Item 3",
-  //   "Item 4",
-  //   "Item 5",
-  //   "Item 1",
-  //   "Item 2",
-  //   "Item 3",
-  //   "Item 4",
-  //   "Item 5",
-  //   "Item 1",
-  //   "Item 2",
-  //   "Item 3",
-  //   "Item 4",
-  //   "Item 5",
-  // ];
 
   String? watchlistId;
   String? title;
@@ -46,8 +24,7 @@ class _EditWatchlistScreenState extends State<EditWatchlistScreen> {
   @override
   void initState() {
     super.initState();
-    // titleController.text = "Watch List 1";
-
+  
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Map mapData = ModalRoute.of(context)!.settings.arguments as Map;
       watchlistId = mapData["watchlistId"];
@@ -185,7 +162,7 @@ class _EditWatchlistScreenState extends State<EditWatchlistScreen> {
                       width: MediaQuery.of(context).size.width,
                       child: OutlinedButton(
                         onPressed: () {},
-                        child: Text("Edit other watchlist"),
+                        child: Text(AppStrings.editOtherWatchlist),
                       ),
                     ),
                     SizedBox(height: 10.0.h),
@@ -201,7 +178,7 @@ class _EditWatchlistScreenState extends State<EditWatchlistScreen> {
                             ),
                           );
                         },
-                        child: Text("Save Watchlist"),
+                        child: Text(AppStrings.saveWatchlist),
                       ),
                     ),
                   ],

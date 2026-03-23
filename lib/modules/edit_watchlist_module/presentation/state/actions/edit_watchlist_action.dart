@@ -34,8 +34,3 @@ class DeleteItemAction extends EditWatchlistAction {
 
   DeleteItemAction({required this.watchlistId, required this.entiryId});
 }
-
-// class UpdateTitleAction extends EditWatchlistAction {
-//   final String newTitle;
-//   UpdateTitleAction({required this.newTitle});
-// }

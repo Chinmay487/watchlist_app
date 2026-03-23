@@ -102,10 +102,6 @@ class EditWatchlistRepositoryImpl extends EditWatchlistRepository {
       entityName: model.entityName,
       exchangeName: model.exchangeName,
       type: model.type,
-      // lastClosingPrice: model.lastClosingPrice,
-      // currentPrice: model.currentPrice,
-      // difference: model.difference,
-      // percentage: model.percentage,
     );
   }
 }

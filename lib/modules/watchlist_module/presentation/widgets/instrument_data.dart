@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:watch_list_app/modules/watchlist_module/domain/entity/watch_list_entity.dart';
-import 'package:watch_list_app/modules/watchlist_module/presentation/screens/watchlist_screen.dart';
 import 'package:watch_list_app/modules/watchlist_module/presentation/widgets/instrument_data_list.dart';
 import 'package:watch_list_app/modules/watchlist_module/presentation/widgets/watchlist_option_button.dart';
 import 'package:watch_list_app/utils/app_routes.dart';
+import 'package:watch_list_app/utils/strings.dart';
 
 class InstrumentData extends StatefulWidget {
   const InstrumentData({super.key, required this.watchlistData});
@@ -61,7 +61,7 @@ class _InstrumentDataState extends State<InstrumentData>
                   Icon(Icons.search, color: Colors.grey),
                   SizedBox(width: 5.0.w),
                   Text(
-                    "Search for instruments",
+                    AppStrings.searchForInstruments,
                     style: TextStyle(color: Colors.grey, fontSize: 16.sp),
                   ),
                 ],
@@ -121,13 +121,13 @@ class _InstrumentDataState extends State<InstrumentData>
           children: [
             WatchilistOptionButton(
               icon: Icon(Icons.tune, size: 25.0),
-              label: "Sort By",
+              label: AppStrings.sortBy,
               onPressed: () {},
             ),
 
             WatchilistOptionButton(
               icon: Icon(Icons.edit, size: 25.0),
-              label: "Edit",
+              label: AppStrings.edit,
               onPressed: () {
                 int? selectedIndex = widget.watchlistData.length > 1
                     ? tabController.index
@@ -169,7 +169,7 @@ class _InstrumentDataState extends State<InstrumentData>
                   searchKeyword: searchKeyword,
                 ),
               )
-            : Text("NO DATA FOUND"),
+            : Text(AppStrings.noDataFound),
       ],
     );
   }

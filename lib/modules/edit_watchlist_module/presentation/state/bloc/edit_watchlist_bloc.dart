@@ -3,6 +3,7 @@ import 'package:watch_list_app/modules/edit_watchlist_module/domain/entity/edit_
 import 'package:watch_list_app/modules/edit_watchlist_module/domain/repository/edit_watchlist_repository.dart';
 import 'package:watch_list_app/modules/edit_watchlist_module/presentation/state/actions/edit_watchlist_action.dart';
 import 'package:watch_list_app/modules/edit_watchlist_module/presentation/state/state/edit_watchlist_state.dart';
+import 'package:watch_list_app/utils/strings.dart';
 
 class EditWatchlistBloc extends Bloc<EditWatchlistAction, EditWatchlistState> {
   final EditWatchlistRepository repository;
@@ -26,20 +27,20 @@ class EditWatchlistBloc extends Bloc<EditWatchlistAction, EditWatchlistState> {
     GetWatchlistDataAction event,
     Emitter<EditWatchlistState> emit,
   ) async {
-    emit(LoadingState(message: "Fetching Watchlist Data"));
+    emit(LoadingState(message: AppStrings.fetchingWatchlistData));
 
     try {
       EditWatchlistDataEntity editWatchlistDataEntity = await repository
           .getWatchlistData();
       emit(
         SuccessState(
-          message: "Success",
+          message: AppStrings.success,
           editWatchlistDataEntity: editWatchlistDataEntity,
           localWatchListData: [],
         ),
       );
     } catch (e) {
-      emit(FailureState(message: "Failed to fetch data"));
+      emit(FailureState(message: AppStrings.failedToFetchData));
     }
   }
 
@@ -48,11 +49,11 @@ class EditWatchlistBloc extends Bloc<EditWatchlistAction, EditWatchlistState> {
     Emitter<EditWatchlistState> emit,
   ) async {
     if (event.updatedTitle.replaceAll(" ", "").isEmpty) {
-      emit(FailureState(message: "Title Required"));
+      emit(FailureState(message: AppStrings.titleRequired));
       return;
     }
 
-    emit(LoadingState(message: "Updating Watchlist Data"));
+    emit(LoadingState(message: AppStrings.updatingWatchlistData));
 
     try {
       List<String> updatedSequence = event.updatedList.map((
@@ -67,9 +68,9 @@ class EditWatchlistBloc extends Bloc<EditWatchlistAction, EditWatchlistState> {
             updatedSequence: updatedSequence,
             updatedTitle: event.updatedTitle,
           );
-      emit(UpdateSuccess(message: "Updated Successfully"));
+      emit(UpdateSuccess(message: AppStrings.dataUpdatedSuccessfully));
     } catch (e) {
-      emit(FailureState(message: "Failed to fetch data"));
+      emit(FailureState(message: AppStrings.failedToFetchData));
     }
   }
 
@@ -99,7 +100,7 @@ class EditWatchlistBloc extends Bloc<EditWatchlistAction, EditWatchlistState> {
     DeleteItemAction event,
     Emitter<EditWatchlistState> emit,
   ) async {
-    emit(LoadingState(message: "Updating Watchlist Data"));
+    emit(LoadingState(message: AppStrings.updatingWatchlistData));
 
     try {
       EditWatchlistDataEntity editWatchlistDataEntity = await repository
@@ -107,7 +108,7 @@ class EditWatchlistBloc extends Bloc<EditWatchlistAction, EditWatchlistState> {
             watchlistId: event.watchlistId,
             entityId: event.entiryId,
           );
-      emit(UpdateSuccess(message: "Updated Successfully"));
+      emit(UpdateSuccess(message: AppStrings.dataUpdatedSuccessfully));
     } catch (e) {}
   }
 }
